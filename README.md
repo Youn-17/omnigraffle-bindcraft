@@ -1,6 +1,6 @@
-# omnigraffle-mcp
+# omnigraffle-bindcraft
 
-MCP server for controlling [OmniGraffle](https://www.omnigroup.com/omnigraffle) from AI coding agents. Create publication-quality scientific diagrams, flowcharts, and architecture diagrams via natural language.
+OmniGraffle automation skill + MCP server for AI coding agents. Create publication-quality scientific diagrams, flowcharts, and architecture diagrams via natural language.
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-macOS-blue" alt="macOS only">
@@ -38,8 +38,8 @@ MCP server for controlling [OmniGraffle](https://www.omnigroup.com/omnigraffle) 
 ### 1. Clone and build
 
 ```bash
-git clone https://github.com/Youn-17/omnigraffle-mcp.git
-cd omnigraffle-mcp
+git clone https://github.com/Youn-17/omnigraffle-bindcraft.git
+cd omnigraffle-bindcraft
 npm install
 npm run build
 ```
