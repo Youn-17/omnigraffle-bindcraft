@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "omnigraffle": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/omnigraffle-mcp/dist/index.js"]
+    }
+  }
+}
