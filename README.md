@@ -35,63 +35,111 @@ OmniGraffle automation skill + MCP server for AI coding agents. Create publicati
 
 ## Installation
 
-### 1. Clone and build
+### Quick install (auto-detects runtime)
 
 ```bash
 git clone https://github.com/Youn-17/omnigraffle-bindcraft.git
 cd omnigraffle-bindcraft
 npm install
+bash scripts/install.sh
+```
+
+The install script auto-detects Claude Code, Codex, and WorkBuddy, then:
+- Builds the project
+- Adds the MCP server to each runtime's config
+- Copies the skill file to each runtime's skills directory
+
+### Manual install
+
+<details>
+<summary><b>Claude Code</b></summary>
+
+```bash
 npm run build
 ```
 
-### 2. Set up IconPark icons (optional)
+Add to `~/.claude/settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "omnigraffle": {
+      "command": "node",
+      "args": ["/absolute/path/to/omnigraffle-bindcraft/dist/index.js"]
+    }
+  }
+}
+```
+
+Install the skill:
+```bash
+cp .claude/skills/sci-diagram.md ~/.claude/skills/omnigraffle-bindcraft.md
+```
+
+</details>
+
+<details>
+<summary><b>WorkBuddy</b></summary>
+
+```bash
+npm run build
+```
+
+Add to `~/.workbuddy/.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "omnigraffle": {
+      "command": "node",
+      "args": ["/absolute/path/to/omnigraffle-bindcraft/dist/index.js"]
+    }
+  }
+}
+```
+
+Install the skill:
+```bash
+cp .claude/skills/sci-diagram.md ~/.workbuddy/skills/omnigraffle-bindcraft.md
+```
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+npm run build
+```
+
+Add to `~/.codex/config.json`:
+
+```json
+{
+  "mcpServers": {
+    "omnigraffle": {
+      "command": "node",
+      "args": ["/absolute/path/to/omnigraffle-bindcraft/dist/index.js"]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Other MCP-compatible agents</b></summary>
+
+Any agent supporting the [Model Context Protocol](https://modelcontextprotocol.io/) can use this server. Add the MCP entry to your agent's config — the format is the same across runtimes.
+
+</details>
+
+### Set up IconPark icons (optional)
 
 ```bash
 git clone https://github.com/bytedance/IconPark.git resources/iconpark
 pip install cairosvg
 ```
-
-### 3. Configure your MCP client
-
-Add to your MCP configuration file. Replace `/absolute/path/to` with the actual path.
-
-**Claude Code** — add to `~/.claude/settings.json` (global) or `.claude/settings.json` (project):
-
-```json
-{
-  "mcpServers": {
-    "omnigraffle": {
-      "command": "node",
-      "args": ["/absolute/path/to/omnigraffle-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-**Codex** — add to `~/.codex/config.json`:
-
-```json
-{
-  "mcpServers": {
-    "omnigraffle": {
-      "command": "node",
-      "args": ["/absolute/path/to/omnigraffle-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-### 4. Install the Claude Code skill (recommended)
-
-The skill teaches Claude *how* to use the tools effectively — layout planning, color selection, arrow routing rules, and Nature-level design principles.
-
-```bash
-# Copy the skill into your Claude Code skills directory
-mkdir -p ~/.claude/skills
-cp .claude/skills/sci-diagram.md ~/.claude/skills/sci-diagram.md
-```
-
-Restart Claude Code. The skill activates automatically when you ask to create diagrams.
 
 ## Quick start
 
